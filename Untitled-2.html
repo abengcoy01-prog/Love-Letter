@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffe4ed">
+  <meta name="description" content="A little pixel-art Valentine, sealed with a heart.">
+  <title>Love Letter</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/pixel-heart.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true"><img src="assets/images/pixel-heart.svg" alt="" width="21" height="21"></span>
+      <span>Love Letter</span>
+    </div>
+    <button class="music-toggle" id="music-toggle" type="button" aria-label="Background music" aria-pressed="false" hidden>
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges">
+        <path fill="currentColor" d="M6 2h3v1h3v1h2v4h-2V6H9v7H7v2H2v-2H1v-2h2v-1h3z"/>
+      </svg>
+      <span id="music-label">Music off</span>
+    </button>
+    <audio id="music" loop preload="none" hidden></audio>
+  </header>
+
+  <main class="workspace">
+    <div class="desk-decor" aria-hidden="true">
+      <img class="desk-heart" src="assets/images/pixel-heart.svg" alt="">
+      <img class="desk-star desk-star-left" src="assets/images/sparkle.svg" alt="">
+      <img class="desk-star desk-star-right" src="assets/images/sparkle.svg" alt="">
+      <img class="desk-heart desk-heart-small" src="assets/images/pixel-heart.svg" alt="">
+    </div>
+
+    <div class="stage">
+      <!-- Amplop tersusun dari lapisan terpisah agar lipatan dan kertas bisa bergerak sendiri. -->
+      <section class="retro-window inbox" id="inbox" aria-labelledby="inbox-heading">
+        <div class="title-bar">
+          <span class="window-caption">
+            <svg viewBox="0 0 16 12" width="16" height="12" aria-hidden="true" shape-rendering="crispEdges">
+              <path fill="currentColor" d="M0 0h16v12H0zm2 4v6h12V4h-2v2h-2v2H6V6H4V4zm2-2v2h2v2h4V4h2V2z"/>
+            </svg>
+            Inbox
+          </span>
+          <div class="window-controls" aria-hidden="true">
+            <span class="window-control control-min"></span>
+            <span class="window-control control-max"></span>
+            <span class="window-control control-close"></span>
+          </div>
+        </div>
+
+        <div class="inbox-body">
+          <div class="art-panel envelope-stage" aria-hidden="true">
+            <div class="envelope-dust">
+              <i class="ornament ornament-heart" style="--x: 17%; --y: 29%; --size: 22px; --phase: -1.3s"></i>
+              <i class="ornament ornament-sparkle" style="--x: 18%; --y: 73%; --size: 16px; --phase: -.6s"></i>
+              <i class="ornament ornament-sparkle" style="--x: 79%; --y: 22%; --size: 25px; --phase: -2.4s"></i>
+              <i class="ornament ornament-heart" style="--x: 84%; --y: 63%; --size: 17px; --phase: -3s"></i>
+              <i class="ornament ornament-sparkle" style="--x: 88%; --y: 42%; --size: 10px; --phase: -1.8s"></i>
+              <i class="ornament ornament-heart" style="--x: 42%; --y: 8%; --size: 12px; --phase: -2.1s"></i>
+            </div>
+            <div class="envelope-shadow"></div>
+            <div class="envelope-float">
+              <div class="envelope-back"></div>
+              <div class="paper envelope-paper" id="envelope-paper">
+                <img src="assets/images/pixel-heart.svg" alt="">
+                <span></span><span></span>
+              </div>
+              <img class="envelope-pocket" src="assets/images/envelope-pocket.svg" alt="" width="160" height="102">
+              <img class="envelope-flap" id="envelope-flap" src="assets/images/envelope-flap.svg" alt="" width="160" height="63">
+              <img class="envelope-seal" id="envelope-seal" src="assets/images/pixel-heart.svg" alt="" width="24" height="24">
+            </div>
+          </div>
+
+          <div class="inbox-copy">
+            <h1 id="inbox-heading">A little letter <span>for you...</span></h1>
+            <button class="pixel-button button-primary open-button" id="open-button" type="button">
+              <span class="button-heart" aria-hidden="true"></span>
+              Open Me
+            </button>
+            <noscript><p class="noscript-note">Enable JavaScript to open the letter.</p></noscript>
+          </div>
+        </div>
+
+        <div class="window-footer">
+          <span class="unread-status"><span aria-hidden="true"></span>1 unread letter</span>
+          <span id="inbox-recipient" hidden></span>
+        </div>
+      </section>
+
+      <section class="retro-window letter" id="letter" aria-labelledby="letter-heading" hidden inert>
+        <div class="title-bar">
+          <span class="window-caption">LOVE <span class="caption-heart" aria-hidden="true">♡</span></span>
+          <div class="window-controls">
+            <span class="window-control control-min" aria-hidden="true"></span>
+            <span class="window-control control-max" aria-hidden="true"></span>
+            <button class="window-control control-close" type="button" data-back-to-inbox aria-label="Close letter"></button>
+          </div>
+        </div>
+
+        <div class="letter-body">
+          <div class="art-panel cat-stage">
+            <div class="cat-ornaments" aria-hidden="true">
+              <i class="ornament ornament-heart cat-orbit" style="--x: 29%; --y: 62%; --size: 19px; --phase: -1.1s"></i>
+              <i class="ornament ornament-heart cat-orbit" style="--x: 71%; --y: 43%; --size: 26px; --phase: -2.7s"></i>
+              <i class="ornament ornament-sparkle" style="--x: 24%; --y: 36%; --size: 17px; --phase: -.5s"></i>
+              <i class="ornament ornament-sparkle" style="--x: 77%; --y: 70%; --size: 13px; --phase: -1.7s"></i>
+            </div>
+            <svg class="cat-art" viewBox="0 0 72 56" role="img" aria-label="A black pixel cat hugging a pink heart">
+              <use class="cat-shadow" href="assets/images/pixel-cat.svg#shadow"/>
+              <use class="cat-tail" href="assets/images/pixel-cat.svg#tail"/>
+              <use href="assets/images/pixel-cat.svg#body"/>
+              <use class="cat-eyes" href="assets/images/pixel-cat.svg#eyes"/>
+              <use class="cat-blink" href="assets/images/pixel-cat.svg#blink"/>
+            </svg>
+          </div>
+
+          <div class="letter-copy">
+            <p class="greeting" id="letter-recipient" hidden></p>
+            <p class="message-line" id="message-line"><span id="letter-message">You make my world a little brighter!</span><span class="typed-message" id="typed-message" aria-hidden="true"></span></p>
+
+            <div class="letter-prompt" id="letter-prompt" inert>
+              <h2 id="letter-heading" tabindex="-1">Will you be my Valentine?</h2>
+              <div class="choices" id="choices" role="group" aria-label="Your answer">
+                <div class="yes-lane" id="yes-lane">
+                  <div class="yes-scale" id="yes-scale">
+                    <button class="pixel-button button-primary yes-button" id="yes-button" type="button">
+                      YES <span class="button-heart" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </div>
+                <div class="no-lane" id="no-lane">
+                  <div class="no-drift" id="no-drift">
+                    <button class="pixel-button button-secondary no-button" id="no-button" type="button" aria-haspopup="dialog">NO</button>
+                  </div>
+                </div>
+              </div>
+              <div class="choice-footer">
+                <p class="choice-feedback" id="choice-feedback" role="status" aria-atomic="true"></p>
+                <button class="text-button" id="still-button" type="button" hidden>Keep buttons still</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="window-footer letter-signature" id="letter-signature" hidden></div>
+      </section>
+
+      <section class="retro-window result" id="result" aria-labelledby="result-heading" hidden inert>
+        <div class="title-bar">
+          <span class="window-caption">LOVE <span class="caption-heart" aria-hidden="true">♡</span></span>
+          <div class="window-controls">
+            <span class="window-control control-min" aria-hidden="true"></span>
+            <span class="window-control control-max" aria-hidden="true"></span>
+            <button class="window-control control-close" type="button" data-back-to-inbox aria-label="Close letter"></button>
+          </div>
+        </div>
+
+        <div class="result-body">
+          <div class="art-panel result-stage">
+            <div class="result-ornaments" aria-hidden="true">
+              <i class="ornament ornament-sparkle" style="--x: 22%; --y: 32%; --size: 21px; --phase: -1.5s"></i>
+              <i class="ornament ornament-sparkle" style="--x: 79%; --y: 38%; --size: 24px; --phase: -1s"></i>
+              <i class="ornament ornament-heart" style="--x: 76%; --y: 70%; --size: 15px; --phase: -2s"></i>
+            </div>
+            <img class="big-heart" id="big-heart" src="assets/images/pixel-heart.svg" alt="" width="24" height="24">
+            <svg class="cat-art result-cat" viewBox="0 0 72 56" role="img" aria-label="A black pixel cat hugging a pink heart">
+              <use class="cat-shadow" href="assets/images/pixel-cat.svg#shadow"/>
+              <use class="cat-tail" href="assets/images/pixel-cat.svg#tail"/>
+              <use href="assets/images/pixel-cat.svg#body"/>
+              <use class="cat-eyes" href="assets/images/pixel-cat.svg#eyes"/>
+              <use class="cat-blink" href="assets/images/pixel-cat.svg#blink"/>
+              <use class="cat-happy-eyes" href="assets/images/pixel-cat.svg#happy-eyes"/>
+            </svg>
+          </div>
+
+          <div class="result-copy">
+            <h2 id="result-heading" tabindex="-1"></h2>
+            <p id="result-message" hidden></p>
+            <blockquote class="result-reason" id="result-reason" aria-label="Your reason" hidden></blockquote>
+            <button class="pixel-button button-primary" id="replay-button" type="button" data-back-to-inbox>Play again</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="retro-window rejection-dialog" id="rejection-dialog" aria-labelledby="rejection-heading" aria-describedby="rejection-question">
+    <div class="title-bar">
+      <span class="window-caption">
+        <img src="assets/images/pixel-heart.svg" alt="" width="15" height="15">
+        Rejection.exe
+      </span>
+      <div class="window-controls">
+        <span class="window-control control-min" aria-hidden="true"></span>
+        <span class="window-control control-max" aria-hidden="true"></span>
+        <button class="window-control control-close" type="button" data-skip-rejection aria-label="Skip and close dialog"></button>
+      </div>
+    </div>
+
+    <form class="rejection-form" id="rejection-form" method="dialog" autocomplete="off">
+      <div class="art-panel rejection-art">
+        <i class="ornament ornament-sparkle" style="--x: 25%; --y: 42%; --size: 17px; --phase: -1s" aria-hidden="true"></i>
+        <i class="ornament ornament-heart" style="--x: 76%; --y: 31%; --size: 16px; --phase: -2s" aria-hidden="true"></i>
+        <svg class="cat-art rejection-cat" viewBox="0 0 72 56" role="img" aria-label="A sad black pixel cat hugging a pink heart">
+          <use class="cat-shadow" href="assets/images/pixel-cat.svg#shadow"/>
+          <use class="cat-tail" href="assets/images/pixel-cat.svg#tail"/>
+          <use href="assets/images/pixel-cat.svg#body"/>
+          <use class="cat-sad-face" href="assets/images/pixel-cat.svg#sad-face"/>
+          <use class="cat-tear" href="assets/images/pixel-cat.svg#tear"/>
+        </svg>
+      </div>
+
+      <div class="rejection-copy">
+        <h2 id="rejection-heading" tabindex="-1" autofocus>Oh no... <span>(╥﹏╥)</span></h2>
+        <label id="rejection-question" for="rejection-reason">May I know why you chose NO?</label>
+        <textarea id="rejection-reason" rows="3" placeholder="Type your reason here..." aria-describedby="rejection-note"></textarea>
+        <p class="rejection-note" id="rejection-note">Optional. Your reason stays on this page.</p>
+        <div class="rejection-actions">
+          <button class="pixel-button button-primary" type="submit">Submit</button>
+          <button class="pixel-button button-secondary" type="button" data-skip-rejection>Skip</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="effects" id="effects" aria-hidden="true"></div>
+</body>
+</html>
+
